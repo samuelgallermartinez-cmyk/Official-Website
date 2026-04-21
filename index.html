@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>HPP Technical Consulting &mdash; HPP Consult</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0B1F3A;--navy-mid:#132945;--steel:#1E3A5F;
+  --accent:#D4943A;--accent-light:#F0B563;
+  --text:#F0F4F8;--text-dim:#8BA5BE;
+  --white:#FFFFFF;--border:rgba(255,255,255,0.08);
+  --bacc:rgba(212,148,58,0.32);
+  --fd:'Barlow Condensed',sans-serif;--fb:'Barlow',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);background:var(--navy);color:var(--text);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--fd);letter-spacing:.02em}
+.container{max-width:1180px;margin:0 auto;padding:0 24px}
+.tag{font-family:var(--fd);font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);display:inline-block;margin-bottom:10px}
+.sec-title{font-size:clamp(30px,5vw,52px);font-weight:800;line-height:1.05;color:var(--white);text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--fd);font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:12px 26px;border:none;cursor:pointer;transition:all .18s}
+.btn-gold{background:var(--accent);color:var(--navy)}.btn-gold:hover{background:var(--accent-light)}
+.btn-line{background:transparent;color:var(--text);border:1px solid rgba(255,255,255,.2)}.btn-line:hover{border-color:var(--accent);color:var(--accent)}
+.field{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--text);font-family:var(--fb);font-size:14px;padding:10px 13px;outline:none;transition:border-color .2s}
+.field:focus{border-color:var(--accent)}
+.field::placeholder{color:var(--text-dim)}
+select.field option{background:var(--navy-mid)}
+.lbl{display:block;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text-dim);margin-bottom:5px}
+.fg{margin-bottom:16px}
+.card{background:var(--navy-mid);border:1px solid var(--border);padding:22px}
+.card-acc{border-left:3px solid var(--accent)}
+/* Nav */
+nav{position:sticky;top:0;z-index:100;background:rgba(11,31,58,.97);border-bottom:1px solid rgba(212,148,58,.22);backdrop-filter:blur(8px)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo-btn{background:none;border:none;cursor:pointer;display:flex;align-items:center;gap:10px}
+.logo-box{width:28px;height:28px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-weight:800;font-size:12px;color:var(--navy)}
+.nav-links{display:flex;gap:2px}
+.nl{background:none;border:none;font-family:var(--fd);font-weight:600;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--text-dim);padding:6px 12px;border-bottom:2px solid transparent;cursor:pointer;transition:color .2s}
+.nl.on{color:var(--accent);border-bottom-color:var(--accent)}
+/* Inputs */
+.igrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.isec{background:var(--navy-mid);border:1px solid var(--border);padding:22px}
+.isec-t{font-family:var(--fd);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+.sub-line{background:rgba(255,255,255,.03);border-left:2px solid var(--bacc);padding:8px 12px;margin-bottom:10px;font-size:13px;display:flex;justify-content:space-between;align-items:center}
+.sub-lbl{color:var(--text-dim)}
+.cbox{background:rgba(212,148,58,.07);border:1px solid var(--bacc);padding:10px 13px;font-size:13px}
+.crow{display:flex;justify-content:space-between;align-items:center;padding:3px 0}
+.crow+.crow{border-top:1px solid rgba(255,255,255,.04)}
+.clbl{color:var(--text-dim)}
+.cval{color:var(--white);font-weight:700}
+.ctot{color:var(--accent);font-family:var(--fd);font-weight:800;font-size:16px}
+.csep{border:none;border-top:1px solid var(--bacc);margin:7px 0}
+/* Cycle time builder */
+.cycle-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:13px}
+.cycle-lbl{flex:1;color:var(--text-dim)}
+.cycle-input{width:70px;background:rgba(255,255,255,.07);border:1px solid var(--border);color:var(--text);font-family:var(--fb);font-size:13px;padding:6px 8px;outline:none;text-align:center}
+.cycle-input:focus{border-color:var(--accent)}
+.cycle-unit{color:var(--text-dim);font-size:11px;width:26px}
+.cycle-fixed{width:70px;text-align:center;font-weight:700;color:var(--accent);font-size:14px;font-family:var(--fd)}
+/* Tabs */
+.tabs{display:flex;border-bottom:1px solid var(--border);margin-bottom:32px;flex-wrap:wrap}
+.tab{background:none;border:none;font-family:var(--fd);font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim);padding:10px 20px;border-bottom:2px solid transparent;cursor:pointer;transition:color .2s}
+.tab.on{color:var(--accent);border-bottom-color:var(--accent)}
+/* Summary cards */
+.scards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:32px}
+.sc{background:var(--navy-mid);border:1px solid var(--border);padding:16px;text-align:center}
+.sc-lbl{font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--text-dim);margin-bottom:6px}
+.sc-val{font-family:var(--fd);font-weight:800;font-size:22px;line-height:1.1;margin-bottom:3px}
+.sc-sub{font-size:10px;color:var(--text-dim)}
+/* Results */
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;margin-bottom:26px}
+.bar-bg{height:3px;background:rgba(255,255,255,.08);border-radius:2px;margin-top:4px}
+.bar-fill{height:100%;background:var(--accent);border-radius:2px}
+.li{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);font-size:13px}
+/* CF table */
+.cft{width:100%;border-collapse:collapse}
+.cft th{text-align:left;padding:9px 12px;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim);border-bottom:2px solid var(--accent)}
+.cft td{padding:11px 12px;font-size:12px;border-bottom:1px solid var(--border)}
+.badge{padding:2px 8px;font-size:10px;font-weight:700;letter-spacing:.05em}
+/* Impact section */
+.impact-card{background:var(--navy-mid);border:1px solid var(--border);padding:22px;margin-bottom:18px}
+.impact-title{font-family:var(--fd);font-weight:700;font-size:14px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px}
+.impact-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+.impact-stat{background:rgba(255,255,255,.03);border:1px solid var(--border);padding:12px;text-align:center}
+.impact-stat-lbl{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim);margin-bottom:5px}
+.impact-stat-val{font-family:var(--fd);font-weight:800;font-size:18px}
+.impact-delta{font-size:12px;color:#2ecc71;margin-top:2px}
+/* Services */
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1px;background:var(--border)}
+.svc{background:var(--navy);padding:30px 26px;transition:background .2s}
+.svc:hover{background:var(--navy-mid)}
+.svc-icon{width:38px;height:38px;background:rgba(212,148,58,.1);border:1px solid var(--bacc);display:flex;align-items:center;justify-content:center;font-size:17px;margin-bottom:16px}
+.svc-title{font-family:var(--fd);font-weight:700;font-size:18px;color:var(--white);margin-bottom:9px;letter-spacing:.04em}
+.svc-desc{color:var(--text-dim);font-size:13px;line-height:1.7;margin-bottom:16px}
+.svc-list{list-style:none;padding:0}
+.svc-list li{font-size:12px;color:var(--text-dim);padding:3px 0 3px 14px;position:relative}
+.svc-list li::before{content:"—";position:absolute;left:0;color:var(--accent);font-weight:700}
+/* Questionnaire */
+.step-bar{display:flex;margin-bottom:32px}
+.step-seg{flex:1}
+.step-track{height:3px;transition:background .3s}
+.step-lbl{font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding-top:5px}
+.toggle{padding:7px 13px;border:1px solid var(--border);font-family:var(--fb);font-size:12px;font-weight:600;cursor:pointer;transition:all .15s;background:transparent;color:var(--text-dim)}
+.toggle.on{background:rgba(212,148,58,.14);border-color:var(--accent);color:var(--accent)}
+/* PO */
+.po-wrap{background:var(--navy-mid);border:1px solid var(--border)}
+.po-hdr{display:flex;justify-content:space-between;align-items:flex-start;padding:26px 30px;border-bottom:2px solid var(--accent);flex-wrap:wrap;gap:18px}
+.po-2col{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border)}
+.po-cell{background:var(--navy-mid);padding:18px 30px}
+.po-ct{font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--accent);margin-bottom:10px;text-transform:uppercase}
+.poi{display:block;width:100%;background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.06);color:var(--text-dim);font-family:var(--fb);font-size:13px;outline:none;padding:4px 0;margin-bottom:2px}
+.poi.bold{color:var(--white);font-family:var(--fd);font-weight:700;font-size:15px}
+.pos{background:transparent;border:none;border-bottom:1px solid var(--border);color:var(--text);font-size:12px;outline:none;padding:2px 0;width:100%}.pos:not([value='']){color:#111}.pot select{color:#111 !important}select.pos{color:#111;background:#fff}
+.pon{background:transparent;border:none;border-bottom:1px solid var(--border);color:var(--text);font-size:12px;outline:none;padding:2px 0;text-align:right}
+.pot th{padding:8px 7px;text-align:left;font-size:10px;font-weight:700;letter-spacing:.09em;color:var(--text-dim);text-transform:uppercase;border-bottom:1px solid var(--accent)}
+.pot td{padding:8px 7px;border-bottom:1px solid var(--border)}
+/* Contact */
+.c-grid{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:start}
+.c-item{display:flex;gap:12px;align-items:flex-start}
+.c-icon{width:32px;height:32px;background:rgba(212,148,58,.1);border:1px solid var(--bacc);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+/* Hero */
+.hero{position:relative;min-height:84vh;display:flex;align-items:center;overflow:hidden;background:linear-gradient(135deg,#0B1F3A 0%,#132945 55%,#1A3A6A 100%)}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(212,148,58,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(212,148,58,.04) 1px,transparent 1px);background-size:60px 60px;pointer-events:none}
+.hero-gauge{position:absolute;right:-70px;top:50%;transform:translateY(-50%);width:460px;height:460px;opacity:.05;pointer-events:none}
+.hero-content{position:relative;z-index:1;padding:36px 0 64px;max-width:680px}
+.hero-h1{font-size:clamp(46px,7.5vw,84px);font-weight:800;line-height:.95;text-transform:uppercase;color:var(--white);margin-bottom:5px}
+.hero-h1 .gold{color:var(--accent)}
+.hero-sub{font-size:clamp(14px,1.7vw,16px);color:var(--text-dim);max-width:500px;margin:22px 0 36px;line-height:1.8}
+.pill-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:44px;padding-top:26px;border-top:1px solid var(--border)}
+.pill{font-size:11px;font-weight:600;letter-spacing:.04em;padding:5px 12px;border:1px solid var(--bacc);color:var(--text-dim)}
+/* Footer */
+footer{background:var(--navy-mid);border-top:1px solid var(--border);padding:40px 0 26px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:32px;margin-bottom:32px}
+.fcol-t{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.flink{display:block;background:none;border:none;color:var(--text-dim);font-size:13px;cursor:pointer;padding:3px 0;text-align:left;transition:color .2s;font-family:var(--fb)}
+.flink:hover{color:var(--accent)}
+
+/* Password gate */
+.gate{position:fixed;inset:0;background:rgba(7,18,34,.92);backdrop-filter:blur(6px);z-index:999;display:flex;align-items:center;justify-content:center;padding:24px}
+.gate-box{background:var(--navy-mid);border:1px solid var(--bacc);padding:40px;max-width:420px;width:100%;text-align:center}
+.gate-title{font-family:var(--fd);font-weight:800;font-size:26px;text-transform:uppercase;color:var(--white);margin-bottom:10px}
+.gate-sub{font-size:13px;color:var(--text-dim);line-height:1.7;margin-bottom:28px}
+.gate-input{width:100%;background:rgba(255,255,255,.07);border:1px solid var(--border);color:var(--white);font-family:var(--fd);font-size:22px;letter-spacing:.2em;text-align:center;padding:14px;outline:none;margin-bottom:12px;transition:border-color .2s}
+.gate-input:focus{border-color:var(--accent)}
+.gate-err{font-size:12px;color:#e74c3c;margin-bottom:12px;min-height:18px}
+.gate-or{font-size:11px;color:var(--text-dim);margin:16px 0;letter-spacing:.08em;text-transform:uppercase}
+.shift-btn{flex:1;background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--text-dim);font-family:var(--fd);font-weight:700;font-size:13px;letter-spacing:.04em;padding:10px 6px;cursor:pointer;transition:all .18s;line-height:1.4;text-align:center}
+.shift-btn.on{background:rgba(212,148,58,.18);border-color:var(--accent);color:var(--accent)}
+.shift-btn:hover:not(.on){border-color:rgba(212,148,58,.4);color:var(--text)}
+input[type=range]{accent-color:var(--accent);width:100%}
+.green{color:#2ecc71}.red{color:#e74c3c}.amber{color:var(--accent)}
+.divider{border:none;border-top:1px solid var(--border);margin:18px 0}
+.range-ends{display:flex;justify-content:space-between;font-size:10px;color:var(--text-dim);margin-top:2px}
+@media(max-width:720px){.nav-links{display:none}.c-grid,.po-2col{grid-template-columns:1fr}.hero-gauge{display:none}.impact-grid{grid-template-columns:1fr}}
+@media print{nav,footer,.no-print{display:none!important}body{background:#fff;color:#000}.po-wrap{border:1px solid #ccc}}
+
+
+
+</style>
+</head>
+<body>
+<nav>
+  <div class="container nav-in">
+    <a href="/" style="text-decoration:none;display:flex;align-items:center;gap:10px">
+      <div class="logo-box">HPP</div>
+      <span style="font-family:var(--fd);font-weight:700;font-size:16px;letter-spacing:.1em;color:var(--white)">HPP CONSULT</span>
+    </a>
+    <div class="nav-links">
+      <a class="nl on" href="/" style="text-decoration:none">Home</a>
+      <a class="nl" href="/roi/" style="text-decoration:none">ROI Calculator</a>
+      <a class="nl" href="/#intake" style="text-decoration:none">Client Intake</a>
+      <a class="nl" href="/po/" style="text-decoration:none">Purchase Order</a>
+      <a class="nl" href="/#contact" style="text-decoration:none">Contact</a>
+    </div>
+  </div>
+</nav>
+<!-- ══ HERO ══════════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-gauge">
+    <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="100" cy="100" r="90" stroke="white" stroke-width="4"/>
+      <circle cx="100" cy="100" r="70" stroke="white" stroke-width="2"/>
+      <circle cx="100" cy="100" r="8" fill="white"/>
+      <line x1="100" y1="100" x2="100" y2="35" stroke="white" stroke-width="3" stroke-linecap="round"/>
+      <line x1="100" y1="100" x2="148" y2="120" stroke="white" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <div class="container">
+    <div class="hero-content">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:26px">
+        <div style="width:34px;height:2px;background:var(--accent)"></div>
+        <span class="tag" style="margin:0">High-Pressure Processing</span>
+      </div>
+      <h1 class="hero-h1">HPP<br><span class="gold">TECHNICAL</span><br>CONSULTING</h1>
+      <p class="hero-sub">15 years of hands-on HPP experience — 3 building equipment, 12 leading maintenance and operations. Real field knowledge applied to your reliability, throughput, and team challenges.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <button class="btn btn-gold" onclick="window.location='/roi/'">Explore the ROI Tool &#x2192;</button>
+        <button class="btn btn-line" onclick="document.getElementById('contact-section').scrollIntoView({behavior:'smooth'})">Get in Touch</button>
+      </div>
+      <div class="pill-row">
+        <span class="pill">HPP System Audits</span>
+        <span class="pill">CMMS Implementation</span>
+        <span class="pill">Preventive Maintenance</span>
+        <span class="pill">Startup &amp; Commissioning</span>
+        <span class="pill">Operator Training</span>
+        <span class="pill">Inventory Strategy</span>
+        <span class="pill">ROI &amp; Pricing Analysis</span>
+        <span class="pill">Efficiency Improvements</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SERVICES ═══════════════════════════════════════════════ -->
+<section style="padding:80px 0">
+  <div class="container">
+    <div style="margin-bottom:52px">
+      <span class="tag">What We Offer</span>
+      <h2 class="sec-title">OUR SERVICES</h2>
+      <p style="color:var(--text-dim);max-width:560px;margin-top:14px;font-size:14px;line-height:1.8">Hands-on technical support across the full scope of HPP operations — from day-one startup through long-term reliability management.</p>
+    </div>
+    <div class="svc-grid">
+
+      <div class="svc">
+        <div class="svc-icon">&#128269;</div>
+        <h3 class="svc-title">HPP SYSTEM AUDITS</h3>
+        <p class="svc-desc">On-site evaluations focused on reliability, downtime reduction, maintenance gaps, operator workflow, and throughput opportunities.</p>
+        <ul class="svc-list">
+          <li>Equipment walkthrough &amp; assessment</li>
+          <li>Downtime root cause analysis</li>
+          <li>Maintenance gap identification</li>
+          <li>Action plan report with priorities</li>
+        </ul>
+      </div>
+
+      <div class="svc">
+        <div class="svc-icon">&#9881;</div>
+        <h3 class="svc-title">CMMS &amp; PM STRUCTURE</h3>
+        <p class="svc-desc">Build a Computerized Maintenance Management System and preventive maintenance program designed specifically around HPP equipment and real operating conditions.</p>
+        <ul class="svc-list">
+          <li>Asset hierarchy &amp; work order setup</li>
+          <li>PM schedule &amp; frequency planning</li>
+          <li>Corrective work tracking</li>
+          <li>Critical spare parts structure</li>
+        </ul>
+      </div>
+
+      <div class="svc">
+        <div class="svc-icon">&#128200;</div>
+        <h3 class="svc-title">EFFICIENCY IMPROVEMENTS</h3>
+        <p class="svc-desc">Throughput-focused support to identify bottlenecks, improve production flow, and strengthen loading, unloading, and maintenance coordination.</p>
+        <ul class="svc-list">
+          <li>Cycle time &amp; throughput review</li>
+          <li>Bottleneck identification</li>
+          <li>Workflow &amp; scheduling improvement</li>
+          <li>ROI &amp; cost-per-cycle modeling</li>
+        </ul>
+      </div>
+
+      <div class="svc">
+        <div class="svc-icon">&#128640;</div>
+        <h3 class="svc-title">STARTUP &amp; COMMISSIONING</h3>
+        <p class="svc-desc">Support for new or expanding HPP operations that need structure, maintenance planning, spare-parts readiness, and team preparation before going live.</p>
+        <ul class="svc-list">
+          <li>Installation coordination &amp; oversight</li>
+          <li>Commissioning &amp; startup support</li>
+          <li>Vendor &amp; contractor management</li>
+          <li>Documentation &amp; compliance review</li>
+        </ul>
+      </div>
+
+      <div class="svc">
+        <div class="svc-icon">&#127981;</div>
+        <h3 class="svc-title">TRAINING PROGRAMS</h3>
+        <p class="svc-desc">Structured training for operators, maintenance technicians, and supervisors — building real capability, not just checkbox compliance.</p>
+        <ul class="svc-list">
+          <li>Operator fundamentals &amp; safety</li>
+          <li>Maintenance technician skill development</li>
+          <li>SOP development &amp; review</li>
+          <li>Supervisor &amp; lead worker programs</li>
+        </ul>
+      </div>
+
+      <div class="svc">
+        <div class="svc-icon">&#128230;</div>
+        <h3 class="svc-title">INVENTORY &amp; SPARE PARTS</h3>
+        <p class="svc-desc">Assessment of critical components, stocking logic, and spare-parts planning to reduce downtime risk while avoiding unnecessary inventory spend.</p>
+        <ul class="svc-list">
+          <li>Criticality review &amp; parts identification</li>
+          <li>Min/max stocking strategy</li>
+          <li>Vendor evaluation &amp; sourcing</li>
+          <li>Downtime risk reduction planning</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ HOW I WORK ═════════════════════════════════════════════ -->
+<section style="padding:80px 0;background:var(--navy-mid)">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:60px;align-items:start">
+      <div>
+        <span class="tag">Process</span>
+        <h2 class="sec-title">HOW I WORK</h2>
+        <p style="color:var(--text-dim);font-size:14px;line-height:1.8;margin-top:14px;max-width:440px">A practical process centered on execution — not reports that sit on a shelf, but recommendations you can actually implement in the field.</p>
+        <div style="margin-top:36px;display:flex;flex-direction:column;gap:4px">
+
+          <div style="display:flex;gap:20px;align-items:flex-start;padding:20px 0;border-bottom:1px solid var(--border)">
+            <div style="width:40px;height:40px;border-radius:50%;background:rgba(212,148,58,.15);border:1px solid var(--bacc);display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-weight:800;font-size:14px;color:var(--accent);flex-shrink:0">01</div>
+            <div>
+              <div style="font-family:var(--fd);font-weight:700;font-size:16px;color:var(--white);margin-bottom:5px">Discovery Call</div>
+              <p style="color:var(--text-dim);font-size:13px;line-height:1.7">We discuss your HPP operation, current challenges, goals, and where support is needed most.</p>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:20px;align-items:flex-start;padding:20px 0;border-bottom:1px solid var(--border)">
+            <div style="width:40px;height:40px;border-radius:50%;background:rgba(212,148,58,.15);border:1px solid var(--bacc);display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-weight:800;font-size:14px;color:var(--accent);flex-shrink:0">02</div>
+            <div>
+              <div style="font-family:var(--fd);font-weight:700;font-size:16px;color:var(--white);margin-bottom:5px">On-Site or Remote Assessment</div>
+              <p style="color:var(--text-dim);font-size:13px;line-height:1.7">We review systems, maintenance structure, bottlenecks, inventory, and team needs based on the selected scope.</p>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:20px;align-items:flex-start;padding:20px 0;border-bottom:1px solid var(--border)">
+            <div style="width:40px;height:40px;border-radius:50%;background:rgba(212,148,58,.15);border:1px solid var(--bacc);display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-weight:800;font-size:14px;color:var(--accent);flex-shrink:0">03</div>
+            <div>
+              <div style="font-family:var(--fd);font-weight:700;font-size:16px;color:var(--white);margin-bottom:5px">Action Plan</div>
+              <p style="color:var(--text-dim);font-size:13px;line-height:1.7">You receive practical recommendations prioritized by operational impact, implementation difficulty, and return on value.</p>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:20px;align-items:flex-start;padding:20px 0">
+            <div style="width:40px;height:40px;border-radius:50%;background:rgba(212,148,58,.15);border:1px solid var(--bacc);display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-weight:800;font-size:14px;color:var(--accent);flex-shrink:0">04</div>
+            <div>
+              <div style="font-family:var(--fd);font-weight:700;font-size:16px;color:var(--white);margin-bottom:5px">Implementation Support</div>
+              <p style="color:var(--text-dim);font-size:13px;line-height:1.7">Follow-up support available for training, PM rollout, inventory planning, and progress tracking.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Code of Ethics -->
+      <div>
+        <span class="tag">Code of Ethics</span>
+        <h2 class="sec-title">BUILT ON TRUST</h2>
+        <p style="color:var(--text-dim);font-size:14px;line-height:1.8;margin-top:14px;max-width:440px">Independent consulting performed with clear professional boundaries and a focus on what is right for your operation.</p>
+        <div style="margin-top:36px;display:flex;flex-direction:column;gap:16px">
+          <div style="display:flex;gap:16px;align-items:flex-start;padding:18px 20px;background:rgba(255,255,255,.03);border:1px solid var(--border);border-left:3px solid var(--accent)">
+            <div style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0;margin-top:5px"></div>
+            <p style="color:var(--text-dim);font-size:13px;line-height:1.7">Independent consulting performed outside of primary employment responsibilities</p>
+          </div>
+          <div style="display:flex;gap:16px;align-items:flex-start;padding:18px 20px;background:rgba(255,255,255,.03);border:1px solid var(--border);border-left:3px solid var(--accent)">
+            <div style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0;margin-top:5px"></div>
+            <p style="color:var(--text-dim);font-size:13px;line-height:1.7">No use of proprietary employer data, internal processes, or confidential documents</p>
+          </div>
+          <div style="display:flex;gap:16px;align-items:flex-start;padding:18px 20px;background:rgba(255,255,255,.03);border:1px solid var(--border);border-left:3px solid var(--accent)">
+            <div style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0;margin-top:5px"></div>
+            <p style="color:var(--text-dim);font-size:13px;line-height:1.7">Client confidentiality and conflict-of-interest boundaries taken seriously</p>
+          </div>
+          <div style="display:flex;gap:16px;align-items:flex-start;padding:18px 20px;background:rgba(255,255,255,.03);border:1px solid var(--border);border-left:3px solid var(--accent)">
+            <div style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0;margin-top:5px"></div>
+            <p style="color:var(--text-dim);font-size:13px;line-height:1.7">Recommendations focused on safety, compliance, reliability, and measurable operational value</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ABOUT ══════════════════════════════════════════════════ -->
+<section style="padding:80px 0">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(400px,1fr));gap:60px;align-items:start">
+      <div>
+        <span class="tag">About</span>
+        <h2 class="sec-title">EXPERIENCE BUILT IN THE FIELD</h2>
+        <p style="color:var(--text-dim);font-size:14px;line-height:1.85;margin-top:16px">With over 15 years of hands-on experience in High-Pressure Processing, I bring a practical and results-driven approach to consulting. My background includes 3 years dedicated to building HPP equipment and 12 years leading maintenance, reliability, and operational performance in production environments.</p>
+        <p style="color:var(--text-dim);font-size:14px;line-height:1.85;margin-top:14px">I have worked extensively with 420L and 525L HPP systems — supporting installations, upgrades, troubleshooting, and long-term maintenance strategies. This experience allows me to understand not only how the equipment is designed to operate, but how it performs in real production conditions.</p>
+        <div style="margin-top:32px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--border)">
+          <div style="background:var(--navy);padding:24px 16px;text-align:center">
+            <div style="font-family:var(--fd);font-weight:800;font-size:38px;color:var(--accent);line-height:1">15+</div>
+            <div style="font-size:11px;color:var(--text-dim);text-transform:uppercase;letter-spacing:.06em;margin-top:6px">Years HPP Experience</div>
+          </div>
+          <div style="background:var(--navy);padding:24px 16px;text-align:center">
+            <div style="font-family:var(--fd);font-weight:800;font-size:38px;color:var(--accent);line-height:1">3</div>
+            <div style="font-size:11px;color:var(--text-dim);text-transform:uppercase;letter-spacing:.06em;margin-top:6px">Years Building Equipment</div>
+          </div>
+          <div style="background:var(--navy);padding:24px 16px;text-align:center">
+            <div style="font-family:var(--fd);font-weight:800;font-size:38px;color:var(--accent);line-height:1">12</div>
+            <div style="font-size:11px;color:var(--text-dim);text-transform:uppercase;letter-spacing:.06em;margin-top:6px">Years Leading Maintenance</div>
+          </div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div style="background:var(--navy-mid);border:1px solid var(--border);padding:24px">
+          <div style="font-family:var(--fd);font-weight:700;font-size:15px;color:var(--white);margin-bottom:8px">Equipment Expertise</div>
+          <p style="color:var(--text-dim);font-size:13px;line-height:1.7">Extensive experience with 420L and 525L HPP systems, intensifiers, pumps, and supporting equipment.</p>
+        </div>
+        <div style="background:var(--navy-mid);border:1px solid var(--border);padding:24px">
+          <div style="font-family:var(--fd);font-weight:700;font-size:15px;color:var(--white);margin-bottom:8px">Maintenance Leadership</div>
+          <p style="color:var(--text-dim);font-size:13px;line-height:1.7">12 years managing maintenance programs, reducing downtime, and improving system reliability.</p>
+        </div>
+        <div style="background:var(--navy-mid);border:1px solid var(--border);padding:24px">
+          <div style="font-family:var(--fd);font-weight:700;font-size:15px;color:var(--white);margin-bottom:8px">System Upgrades</div>
+          <p style="color:var(--text-dim);font-size:13px;line-height:1.7">Hands-on involvement in equipment upgrades, performance improvements, and operational expansions.</p>
+        </div>
+        <div style="background:var(--navy-mid);border:1px solid var(--border);padding:24px">
+          <div style="font-family:var(--fd);font-weight:700;font-size:15px;color:var(--white);margin-bottom:8px">Real-World Results</div>
+          <p style="color:var(--text-dim);font-size:13px;line-height:1.7">Focused on practical solutions that can be implemented quickly and deliver measurable operational impact.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ WHY HPP CONSULT ════════════════════════════════════════ -->
+<section style="padding:80px 0;background:var(--navy-mid)">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(400px,1fr));gap:60px;align-items:start">
+      <div>
+        <span class="tag">Why HPP Consult</span>
+        <h2 class="sec-title">TECHNICAL, PRACTICAL &amp; OPERATIONS-FOCUSED</h2>
+        <p style="color:var(--text-dim);font-size:14px;line-height:1.85;margin-top:16px">HPP Consult is built for facilities that want more than generic advice. The focus is on real maintenance systems, stronger team capability, improved reliability, and practical results that can be implemented in the field — not left in a report.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div style="background:var(--navy);border:1px solid var(--border);border-top:3px solid var(--accent);padding:24px">
+          <div style="font-family:var(--fd);font-weight:700;font-size:15px;color:var(--white);margin-bottom:8px">Reliability</div>
+          <p style="color:var(--text-dim);font-size:13px;line-height:1.7">Reduce avoidable downtime through stronger maintenance structure and better planning.</p>
+        </div>
+        <div style="background:var(--navy);border:1px solid var(--border);border-top:3px solid var(--accent);padding:24px">
+          <div style="font-family:var(--fd);font-weight:700;font-size:15px;color:var(--white);margin-bottom:8px">Team Development</div>
+          <p style="color:var(--text-dim);font-size:13px;line-height:1.7">Improve operator and technician confidence with targeted training and clearer expectations.</p>
+        </div>
+        <div style="background:var(--navy);border:1px solid var(--border);border-top:3px solid var(--accent);padding:24px">
+          <div style="font-family:var(--fd);font-weight:700;font-size:15px;color:var(--white);margin-bottom:8px">Inventory Control</div>
+          <p style="color:var(--text-dim);font-size:13px;line-height:1.7">Stock smarter by identifying what is truly critical versus what ties up cash unnecessarily.</p>
+        </div>
+        <div style="background:var(--navy);border:1px solid var(--border);border-top:3px solid var(--accent);padding:24px">
+          <div style="font-family:var(--fd);font-weight:700;font-size:15px;color:var(--white);margin-bottom:8px">Operational Readiness</div>
+          <p style="color:var(--text-dim);font-size:13px;line-height:1.7">Prepare new or evolving HPP operations with systems that support long-term success.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CLIENT INTAKE ══════════════════════════════════════════ -->
+<section id="intake-section" style="padding:80px 0;background:var(--navy)">
+  <div class="container" style="max-width:820px;margin:0 auto">
+    <div style="margin-bottom:44px">
+      <span class="tag">Client Intake</span>
+      <h2 class="sec-title">START THE CONVERSATION</h2>
+      <p style="color:var(--text-dim);margin-top:10px;font-size:14px;line-height:1.8">Complete this form to tell us about your operation. We will follow up within one business day.</p>
+    </div>
+    <div class="step-bar" id="qbar"></div>
+    <div class="card card-acc" id="qcard">
+      <h3 style="font-family:var(--fd);font-weight:700;font-size:18px;letter-spacing:.06em;margin-bottom:24px;color:var(--white)" id="qsteptitle"></h3>
+      <div id="qcontent"></div>
+      <div style="display:flex;justify-content:space-between;margin-top:28px;padding-top:18px;border-top:1px solid var(--border)">
+        <button class="btn btn-line" id="qback" onclick="qMove(-1)">&#x2190; Back</button>
+        <button class="btn btn-gold" id="qnext" onclick="qMove(1)">Continue &#x2192;</button>
+      </div>
+    </div>
+    <div id="qok" style="display:none;text-align:center;padding:56px 0">
+      <div style="width:60px;height:60px;background:rgba(46,204,113,.12);border:2px solid #2ecc71;display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 24px">&#x2713;</div>
+      <h2 style="font-family:var(--fd);font-size:36px;font-weight:800;text-transform:uppercase;margin-bottom:12px">Intake Submitted</h2>
+      <p style="color:var(--text-dim);font-size:14px;line-height:1.7;max-width:420px;margin:0 auto">Thank you. We have received your intake and will be in touch within one business day.</p>
+      <button class="btn btn-line" style="margin-top:28px" onclick="qReset()">Submit Another</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONTACT ════════════════════════════════════════════════ -->
+<section id="contact-section" style="padding:80px 0">
+  <div class="container" style="max-width:860px;margin:0 auto">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:56px;align-items:start">
+      <div>
+        <span class="tag">Get In Touch</span>
+        <h2 class="sec-title">CONTACT</h2>
+        <p style="color:var(--text-dim);font-size:14px;line-height:1.85;margin-top:14px">Questions about what we offer, want to talk through your HPP operation, or ready to get started — use the form and we will get back to you directly.</p>
+        <div style="margin-top:28px;display:flex;flex-direction:column;gap:16px">
+          <div style="display:flex;gap:12px;align-items:flex-start">
+            <div style="width:32px;height:32px;background:rgba(212,148,58,.1);border:1px solid var(--bacc);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0">&#x2709;</div>
+            <div><div style="font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim);margin-bottom:2px">Email</div><div style="font-size:14px">info@hppconsult.com</div></div>
+          </div>
+          <div style="display:flex;gap:12px;align-items:flex-start">
+            <div style="width:32px;height:32px;background:rgba(212,148,58,.1);border:1px solid var(--bacc);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0">&#9711;</div>
+            <div><div style="font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim);margin-bottom:2px">Response Time</div><div style="font-size:14px">Within 1 business day</div></div>
+          </div>
+          <div style="display:flex;gap:12px;align-items:flex-start">
+            <div style="width:32px;height:32px;background:rgba(212,148,58,.1);border:1px solid var(--bacc);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0">&#11053;</div>
+            <div><div style="font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim);margin-bottom:2px">Based In</div><div style="font-size:14px">Oceanside, California</div></div>
+          </div>
+          <div style="display:flex;gap:12px;align-items:flex-start">
+            <div style="width:32px;height:32px;background:rgba(212,148,58,.1);border:1px solid var(--bacc);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0">&#9992;</div>
+            <div><div style="font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim);margin-bottom:2px">On-Site Services</div><div style="font-size:14px">Available nationwide &middot; Remote support also available</div></div>
+          </div>
+        </div>
+      </div>
+      <div id="cform">
+        <div class="card card-acc">
+          <h3 style="font-family:var(--fd);font-weight:700;font-size:16px;letter-spacing:.07em;margin-bottom:20px">SEND A MESSAGE</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <div class="fg"><label class="lbl">Your Name *</label><input class="field" id="c-name"></div>
+            <div class="fg"><label class="lbl">Email *</label><input class="field" type="email" id="c-email"></div>
+          </div>
+          <div class="fg"><label class="lbl">Company</label><input class="field" id="c-co"></div>
+          <div class="fg"><label class="lbl">Topic</label>
+            <select class="field">
+              <option value="">&#x2014; Select &#x2014;</option>
+              <option>HPP System Audit</option>
+              <option>CMMS &amp; PM Structure</option>
+              <option>ROI / Financial Modeling</option>
+              <option>Training Programs</option>
+              <option>Startup &amp; Commissioning</option>
+              <option>Inventory &amp; Spare Parts</option>
+              <option>Efficiency Improvements</option>
+              <option>General Question</option>
+            </select>
+          </div>
+          <div class="fg"><label class="lbl">Message *</label><textarea class="field" rows="4" id="c-msg" style="resize:vertical" placeholder="Tell us about your operation and what you need help with..."></textarea></div>
+          <button class="btn btn-gold" style="width:100%;justify-content:center" onclick="sendMsg()">Send Message &#x2192;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="container">
+    <div class="fgrid">
+      <div>
+        <div style="display:flex;align-items:center;gap:9px;margin-bottom:12px">
+          <div style="width:26px;height:26px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-weight:800;font-size:11px;color:var(--navy)">HPP</div>
+          <span style="font-family:var(--fd);font-weight:700;font-size:14px;letter-spacing:.1em">HPP CONSULT</span>
+        </div>
+        <p style="font-size:12px;color:var(--text-dim);line-height:1.7;max-width:220px">Technical consulting for High-Pressure Processing operations. Focused entirely on HPP.</p>
+      </div>
+      <div>
+        <div class="fcol-t">Tools</div>
+        <a class="flink" href="/roi/" style="text-decoration:none;display:block;padding:3px 0">ROI Calculator</a>
+        <a class="flink" href="/#intake" style="text-decoration:none;display:block;padding:3px 0">Client Intake</a>
+        <a class="flink" href="/po/" style="text-decoration:none;display:block;padding:3px 0">Purchase Order</a>
+      </div>
+      <div>
+        <div class="fcol-t">Services</div>
+        <div style="font-size:12px;color:var(--text-dim);line-height:2">HPP System Audits<br>CMMS &amp; PM Structure<br>Training Programs<br>Inventory &amp; Spare Parts<br>Startup &amp; Commissioning</div>
+      </div>
+      <div>
+        <div class="fcol-t">Contact</div>
+        <div style="font-size:12px;color:var(--text-dim);line-height:2">info@hppconsult.com<br>Oceanside, California<br>On-site &amp; Remote</div>
+      </div>
+    </div>
+    <div style="border-top:1px solid var(--border);padding-top:16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px">
+      <span style="font-size:11px;color:var(--text-dim)">&#169; 2025 HPP Consult LLC. All rights reserved.</span>
+      <span style="font-size:11px;color:var(--text-dim)">Oceanside, California</span>
+    </div>
+  </div>
+</footer>
+<script>
+function setEl(id,v){var e=document.getElementById(id);if(e)e.textContent=v;}
+
+// Navigation: intake and contact are sections inside home, scroll to them
+function handleAnchor() {
+  var hash = location.hash.replace('#','');
+  if (hash === 'intake') {
+    var el = document.getElementById('intake-section');
+    if (el) setTimeout(function(){ el.scrollIntoView({behavior:'smooth',block:'start'}); }, 100);
+  } else if (hash === 'contact') {
+    var el = document.getElementById('contact-section');
+    if (el) setTimeout(function(){ el.scrollIntoView({behavior:'smooth',block:'start'}); }, 100);
+  }
+}
+window.addEventListener('load', handleAnchor);
+window.addEventListener('hashchange', handleAnchor);
+
+var qStep=0;
+var qSteps=[
+  {title:'Company Profile',html:'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px"><div class="fg"><label class="lbl">Company Name *</label><input class="field" placeholder="Your company"></div><div class="fg"><label class="lbl">Contact Name *</label><input class="field" placeholder="First and last name"></div><div class="fg"><label class="lbl">Email *</label><input class="field" type="email" placeholder="you@company.com"></div><div class="fg"><label class="lbl">Phone</label><input class="field" type="tel"></div><div class="fg"><label class="lbl">City</label><input class="field"></div><div class="fg"><label class="lbl">State</label><select class="field"><option>&#x2014; Select &#x2014;</option><option>CA</option><option>TX</option><option>FL</option><option>NY</option><option>WA</option><option>OR</option><option>CO</option><option>IL</option><option>GA</option><option>Other</option></select></div><div class="fg"><label class="lbl">Company Type</label><select class="field"><option>&#x2014; Select &#x2014;</option><option>Food Manufacturer</option><option>Co-packer / Toll Processor</option><option>Beverage Producer</option><option>Research Organization</option><option>Other</option></select></div></div>'},
+  {title:'Equipment & Operations',html:'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:18px"><div class="fg"><label class="lbl">HPP Equipment Make</label><select class="field"><option>&#x2014; Select &#x2014;</option><option>Avure / JBT</option><option>Hiperbaric</option><option>Uhde / thyssenkrupp</option><option>NC Hyperbaric</option><option>Other</option><option>Not yet purchased</option></select></div><div class="fg"><label class="lbl">Model / Series</label><input class="field" placeholder="e.g. Hiperbaric 420"></div><div class="fg"><label class="lbl">Vessel Volume (L)</label><input class="field" type="number"></div><div class="fg"><label class="lbl">Number of Vessels</label><select class="field"><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option></select></div><div class="fg"><label class="lbl">Year Installed</label><input class="field" placeholder="YYYY"></div><div class="fg"><label class="lbl">Operating Hours / Day</label><input class="field" type="number"></div></div><div class="fg"><label class="lbl">Products Processed</label><div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:6px"><button type="button" class="toggle" onclick="this.classList.toggle(\'on\')">Beverages</button><button type="button" class="toggle" onclick="this.classList.toggle(\'on\')">Meat &amp; Poultry</button><button type="button" class="toggle" onclick="this.classList.toggle(\'on\')">Seafood</button><button type="button" class="toggle" onclick="this.classList.toggle(\'on\')">RTE Meals</button><button type="button" class="toggle" onclick="this.classList.toggle(\'on\')">Dairy</button><button type="button" class="toggle" onclick="this.classList.toggle(\'on\')">Pet Food</button><button type="button" class="toggle" onclick="this.classList.toggle(\'on\')">Guacamole / Dips</button><button type="button" class="toggle" onclick="this.classList.toggle(\'on\')">Other</button></div></div>'},
+  {title:'Maintenance & CMMS',html:'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px"><div class="fg"><label class="lbl">Current CMMS / System</label><select class="field"><option>&#x2014;</option><option>None / Paper-based</option><option>SAP PM</option><option>Maximo</option><option>eMaint</option><option>Fiix</option><option>MP2</option><option>Infor EAM</option><option>Other</option></select></div><div class="fg"><label class="lbl">Maintenance Staff</label><input class="field" type="number"></div><div class="fg"><label class="lbl">Annual Maintenance Budget ($)</label><input class="field" type="number"></div><div class="fg"><label class="lbl">PM Program</label><select class="field"><option>&#x2014;</option><option>Yes &#x2014; formal</option><option>Yes &#x2014; informal</option><option>No &#x2014; reactive</option><option>In development</option></select></div><div class="fg"><label class="lbl">Estimated Uptime %</label><input class="field" type="number"></div><div class="fg"><label class="lbl">Avg Breakdowns / Month</label><input class="field" type="number"></div><div class="fg" style="grid-column:1/-1"><label class="lbl">Recent Maintenance Issues</label><textarea class="field" rows="3" style="resize:vertical" placeholder="Seal failures, intensifier issues, hydraulic problems..."></textarea></div></div>'},
+  {title:'Project Goals',html:'<div class="fg"><label class="lbl">What do you need help with?</label><div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:6px"><button type="button" class="toggle" onclick="this.classList.toggle(\'on\')">Increase uptime</button><button type="button" class="toggle" onclick="this.classList.toggle(\'on\')">Reduce maintenance costs</button><button type="button" class="toggle" onclick="this.classList.toggle(\'on\')">Implement CMMS</button><button type="button" class="toggle" onclick="this.classList.toggle(\'on\')">Optimize throughput</button><button type="button" class="toggle" onclick="this.classList.toggle(\'on\')">Train operators</button><button type="button" class="toggle" onclick="this.classList.toggle(\'on\')">Train maintenance techs</button><button type="button" class="toggle" onclick="this.classList.toggle(\'on\')">New equipment install</button><button type="button" class="toggle" onclick="this.classList.toggle(\'on\')">ROI analysis</button><button type="button" class="toggle" onclick="this.classList.toggle(\'on\')">Procurement / parts</button><button type="button" class="toggle" onclick="this.classList.toggle(\'on\')">Regulatory compliance</button></div></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:8px"><div class="fg"><label class="lbl">Consulting Format</label><select class="field"><option>&#x2014;</option><option>On-site</option><option>Remote</option><option>Hybrid</option><option>No preference</option></select></div><div class="fg"><label class="lbl">Urgency</label><select class="field"><option>&#x2014;</option><option>Immediate (2 weeks)</option><option>Within 1 month</option><option>1&#x2013;3 months</option><option>Planning only</option></select></div><div class="fg"><label class="lbl">Budget Range</label><select class="field"><option>&#x2014;</option><option>Under $10K</option><option>$10K&#x2013;$25K</option><option>$25K&#x2013;$75K</option><option>$75K&#x2013;$200K</option><option>Over $200K</option><option>Unknown</option></select></div><div class="fg" style="grid-column:1/-1"><label class="lbl">Anything else we should know?</label><textarea class="field" rows="3" style="resize:vertical"></textarea></div></div>'},
+  {title:'Review & Submit',html:'<p style="color:var(--text-dim);margin-bottom:18px;font-size:13px">Your responses are ready to submit. We will review and follow up within one business day.</p><div style="background:rgba(255,255,255,.03);border:1px solid var(--border);padding:16px"><div style="font-family:var(--fd);font-weight:700;font-size:11px;letter-spacing:.1em;color:var(--accent);margin-bottom:10px">WHAT HAPPENS NEXT</div><div style="font-size:13px;color:var(--text-dim);line-height:2">1. We review your intake form<br>2. We reach out to schedule an initial call<br>3. We discuss your operation and what we can help with<br>4. We propose a scope of work if it makes sense to proceed</div></div>'},
+];
+
+function initQ(){qStep=0;document.getElementById('qcard').style.display='';document.getElementById('qok').style.display='none';renderQ();}
+function renderQ(){
+  var s=qSteps[qStep];
+  document.getElementById('qsteptitle').textContent=s.title.toUpperCase();
+  document.getElementById('qcontent').innerHTML=s.html;
+  document.getElementById('qback').style.visibility=qStep===0?'hidden':'visible';
+  var nxt=document.getElementById('qnext');
+  if(qStep===qSteps.length-1){nxt.textContent='Submit \u2713';nxt.style.background='#2ecc71';}
+  else{nxt.textContent='Continue \u2192';nxt.style.background='var(--accent)';}
+  document.getElementById('qbar').innerHTML=qSteps.map(function(s,i){
+    return '<div class="step-seg"><div class="step-track" style="background:'+(i<=qStep?'var(--accent)':'var(--border)')+'"></div><div class="step-lbl" style="color:'+(i===qStep?'var(--accent)':i<qStep?'var(--text-dim)':'rgba(255,255,255,.2)')+'">'+( i+1)+'. '+s.title.split(' ')[0]+'</div></div>';
+  }).join('');
+}
+function qMove(d){
+  if(d>0&&qStep===qSteps.length-1){document.getElementById('qcard').style.display='none';document.getElementById('qok').style.display='';return;}
+  qStep=Math.max(0,Math.min(qSteps.length-1,qStep+d));renderQ();
+}
+function qReset(){initQ();}
+
+function sendMsg(){
+  var name=document.getElementById('c-name').value.trim();
+  var email=document.getElementById('c-email').value.trim();
+  var msg=document.getElementById('c-msg').value.trim();
+  if(!name||!email||!msg){alert('Please fill in Name, Email, and Message.');return;}
+  document.getElementById('cform').innerHTML='<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:36px;text-align:center;border:1px solid var(--border);background:var(--navy-mid)"><div style="font-size:32px;margin-bottom:12px">&#x2713;</div><h3 style="font-family:var(--fd);font-size:20px;font-weight:800;margin-bottom:9px">Message Sent</h3><p style="color:var(--text-dim);font-size:13px;line-height:1.7">Thanks, <strong style="color:var(--accent)">'+name+'</strong>.<br>We will reply to <strong>'+email+'</strong> within one business day.</p></div>';
+}
+
+// Init
+initQ();
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+[build]
+  publish = "."
+
+[[redirects]]
+  from = "/roi"
+  to = "/roi/"
+  status = 301
+
+[[redirects]]
+  from = "/po"
+  to = "/po/"
+  status = 301
